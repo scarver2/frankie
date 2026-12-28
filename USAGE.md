@@ -1,6 +1,6 @@
 # Frankie: Basic Usage
 
-*This example assumes you have a working Ruby installation and a basic familiarity of a shell interface*
+Install Ruby 4.1.0 as specified in `.ruby-version`, then install Bundler 4.1.4 with `gem install bundler -v 4.1.4`.
 
 Bundle the Ruby gems needed to execute the Sinatra web server.
 
@@ -18,8 +18,8 @@ At this point, you should see output similar to this:
 
 ```bash
 Puma starting in single mode...
-* Puma version: 7.0.4 ("Romantic Warrior")
-* Ruby version: ruby 3.4.4 (2025-05-14 revision a38531fd3f) +PRISM [x86_64-darwin24]
+* Puma version: 8.2.1
+* Ruby version: ruby 4.1.0
 *  Min threads: 0
 *  Max threads: 5
 *  Environment: development
