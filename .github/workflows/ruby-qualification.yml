@@ -1,0 +1,53 @@
+name: Ruby 4.1 qualification
+
+on:
+  pull_request:
+    branches: [rudimentary]
+  push:
+    branches: [rudimentary]
+
+permissions:
+  contents: read
+
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with:
+          bundler: 4.1.4
+
+      - name: Verify interpreter
+        run: ruby -e 'abort "Expected Ruby 4.1.0" unless RUBY_VERSION == "4.1.0"'
+
+      - name: Install the frozen lock
+        env:
+          BUNDLE_FROZEN: "true"
+        run: bundle install
+
+      - name: Audit dependencies
+        run: |
+          gem install bundler-audit --version 0.9.3 --no-document
+          bundle-audit check --update
+
+      - name: Verify Sinatra through Puma over loopback
+        env:
+          BUNDLE_FROZEN: "true"
+        run: |
+          bundle exec ruby app.rb -s puma -o 127.0.0.1 -p 4567 > "$RUNNER_TEMP/frankie.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; cat "$RUNNER_TEMP/frankie.log"' EXIT
+          for attempt in {1..20}; do
+            if curl --silent --fail --max-time 2 http://127.0.0.1:4567/ > "$RUNNER_TEMP/frankie.html"; then
+              printf '%s' 'Hello World' > "$RUNNER_TEMP/frankie-expected.txt"
+              cmp "$RUNNER_TEMP/frankie-expected.txt" "$RUNNER_TEMP/frankie.html"
+              exit
+            fi
+            kill -0 "$server_pid"
+            sleep 1
+          done
+          exit 1

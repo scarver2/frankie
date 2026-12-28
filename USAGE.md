@@ -1,27 +1,26 @@
 # Frankie: Rudimentary Usage
 
-*This example assumes you have a working Ruby installation and a basic familiarity of a shell interface*
+Install Ruby 4.1.0 as specified in `.ruby-version`, then install Bundler 4.1.4 with `gem install bundler -v 4.1.4`.
 
-Install the Ruby gems needed to execute the Sinatra web server.
+Install the packages from the committed lockfile.
 
 ```bash
-gem install rackup puma
-gem install sinatra
+BUNDLE_FROZEN=true bundle install
 ```
 
 Launch the Sinatra web application.
 
 ```bash
-ruby app.rb
+bundle exec ruby app.rb
 ```
 
 At this point, you should see output similar to this:
 
 ```bash
-== Sinatra (v4.2.1) has taken the stage on 4567 for development with backup from Puma
+== Sinatra (v4.2.2) has taken the stage on 4567 for development with backup from Puma
 Puma starting in single mode...
-* Puma version: 7.0.0 ("Romantic Warrior")
-* Ruby version: ruby 3.4.6 (2025-09-16 revision dbd83256b1) +PRISM [x86_64-darwin25]
+* Puma version: 8.2.1
+* Ruby version: ruby 4.1.0
 *  Min threads: 0
 *  Max threads: 5
 *  Environment: development
@@ -33,7 +32,7 @@ Use Ctrl-C to stop
 
 By default, Sinatra will launch the Puma web server on port 4567 and executes your Ruby sourcecode.
 
-In your web browser, visit http://localhost:4567. You should now see unstylzed "Hello World"  text in your browser.
+In your web browser, visit http://localhost:4567. The response body is exactly `Hello World`, with no trailing newline.
 
 ![Sinatra Hello World Rudimentary Browser Screenshot](https://ik.imagekit.io/a1web/A1Web/Frankie/rudimentary-browser-screenshot.png)
 
