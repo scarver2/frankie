@@ -3,6 +3,8 @@ name: Ruby 4.1 qualification
 on:
   pull_request:
     branches: [basic]
+  push:
+    branches: [basic]
 
 permissions:
   contents: read
@@ -19,14 +21,8 @@ jobs:
         with:
           bundler: 4.1.4
 
-      - name: Resolve a checksummed candidate lock
-        run: |
-          ruby -e 'abort "Expected Ruby 4.1.0" unless RUBY_VERSION == "4.1.0"'
-          bundle lock --update --add-platform x86_64-linux-gnu --add-checksums
-          sha256sum Gemfile.lock
-          echo 'BEGIN CANDIDATE LOCK'
-          cat Gemfile.lock
-          echo 'END CANDIDATE LOCK'
+      - name: Verify interpreter
+        run: ruby -e 'abort "Expected Ruby 4.1.0" unless RUBY_VERSION == "4.1.0"'
 
       - name: Install the frozen lock
         env:
