@@ -32,7 +32,7 @@ Use Ctrl-C to stop
 
 By default, Sinatra will launch the Puma web server on port 4567 and executes your Ruby sourcecode.
 
-In your web browser, visit http://localhost:4567. You should now see the plain text “Hello World.”
+In your web browser, visit http://localhost:4567. The response body is exactly `Hello World`, with no trailing newline.
 
 ![Sinatra Hello World Rudimentary Browser Screenshot](https://ik.imagekit.io/a1web/A1Web/Frankie/rudimentary-browser-screenshot.png)
 
